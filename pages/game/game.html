@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8">
@@ -15,7 +15,7 @@
 
   <!-- Left Side Panel (Player 1 Controls & Card) -->
   <aside class="side-panel p1-side">
-    <div class="player-card-box p1-card">
+    <div class="player-card-box p1-card" data-player="0">
       <h2 class="player-title" id="p1-title">JUGADOR 1</h2>
       <div class="dice-box" id="p1-dice-box"></div>
       <button class="my-button roll-btn" id="p1-roll-btn" data-player="0">
@@ -36,6 +36,7 @@
     <!-- Player 1 Board (Top) -->
     <div class="player-board" data-player="0">
       <div class="player-header">
+        <span>JUGADOR 1</span>
         <span class="total-score">Total: <strong id="p1-total-score">0</strong></span>
       </div>
       <div class="player-area">
@@ -58,6 +59,9 @@
         <div class="score-val" id="p1-col2">0</div>
       </div>
     </div>
+
+    <!-- Tells the active player what to do next -->
+    <p class="turn-hint" id="turn-hint" role="status"></p>
 
     <!-- Game Over Banner (Hidden during gameplay) -->
     <div class="game-over-banner" id="game-over-banner" style="display: none;">
@@ -89,6 +93,7 @@
         <button class="dice-area" data-player="1" data-column="2" data-row="2"></button>
       </div>
       <div class="player-header">
+        <span>JUGADOR 2</span>
         <span class="total-score">Total: <strong id="p2-total-score">0</strong></span>
       </div>
     </div>
@@ -96,7 +101,7 @@
 
   <!-- Right Side Panel (Player 2 Controls & Card) -->
   <aside class="side-panel p2-side">
-    <div class="player-card-box p2-card">
+    <div class="player-card-box p2-card" data-player="1">
       <h2 class="player-title" id="p2-title">JUGADOR 2</h2>
       <div class="dice-box" id="p2-dice-box"></div>
       <button class="my-button roll-btn" id="p2-roll-btn" data-player="1">
@@ -104,6 +109,36 @@
       </button>
     </div>
   </aside>
+
+  <!-- Rules (opens by itself on the first visit) -->
+  <button class="my-button rules-btn" id="rules-btn" aria-label="Reglas" title="Reglas">
+    <span>?</span>
+  </button>
+  <dialog class="rules-dialog" id="rules-dialog" aria-labelledby="rules-title">
+    <h2 id="rules-title" tabindex="-1" autofocus>CÓMO SE JUEGA</h2>
+    <p>Juego de dados para <strong>2 personas en el mismo dispositivo</strong>, por turnos. Gana quien tenga <strong>más puntos</strong> cuando uno de los dos llene su tablero.</p>
+
+    <h3>En tu turno</h3>
+    <ol>
+      <li>Pulsa <strong>TIRAR DADO</strong>.</li>
+      <li>Elige una de las 3 columnas de tu tablero. El dado va al primer hueco libre, que verás iluminado.</li>
+    </ol>
+
+    <h3>Suma más repitiendo número</h3>
+    <p>Los dados iguales en una <strong>misma columna</strong> se multiplican:</p>
+    <ul>
+      <li>Un 5: <strong>5 puntos</strong></li>
+      <li>Dos 5: <strong>20 puntos</strong></li>
+      <li>Tres 5: <strong>45 puntos</strong></li>
+    </ul>
+
+    <h3>Elimina dados del rival</h3>
+    <p>Si colocas un 4, desaparecen todos los 4 que tu rival tenga en <strong>esa misma columna</strong>.</p>
+
+    <form method="dialog">
+      <button class="my-button"><span>¡ENTENDIDO!</span></button>
+    </form>
+  </dialog>
 
   <!-- JavaScript Modules -->
   <script src="../../js/classes/dice.js"></script>

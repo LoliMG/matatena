@@ -2,6 +2,8 @@
 
 This document outlines the detailed game rules, scoring calculations, column multipliers, and win conditions for Matatena.
 
+Players see a short Spanish version in the `#rules-dialog` of `pages/game/game.html` (it opens on the first visit and from the **"?"** button). Keep both in sync.
+
 ---
 
 ## 🎯 Objective

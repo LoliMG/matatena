@@ -19,6 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const gameOverBanner = document.getElementById("game-over-banner");
     const winnerText = document.getElementById("winner-text");
     const restartBtn = document.getElementById("restart-btn");
+    const turnHint = document.getElementById("turn-hint");
+    const rulesBtn = document.getElementById("rules-btn");
+    const rulesDialog = document.getElementById("rules-dialog");
 
     // 3. Render initial 3D Cubes into the side dice boxes
     init3DCubes();
@@ -224,14 +227,32 @@ document.addEventListener("DOMContentLoaded", () => {
             p2RollBtn.classList.toggle("disabled", !canP2Roll);
         }
 
-        // Highlight active board
-        const p1Board = document.querySelector('.player-board[data-player="0"]');
-        const p2Board = document.querySelector('.player-board[data-player="1"]');
+        // Highlight the active player's board and side card
+        document.querySelectorAll(".player-board, .player-card-box").forEach((el) => {
+            const isActive = Number(el.dataset.player) === Status.currentPlayerIndex;
+            el.classList.toggle("active-turn", isActive && !Status.isGameOver);
+        });
 
-        if (p1Board && p2Board) {
-            p1Board.classList.toggle("active-turn", isP1Turn && !Status.isGameOver);
-            p2Board.classList.toggle("active-turn", !isP1Turn && !Status.isGameOver);
-        }
+        updateTurnHint();
+    }
+
+    // Tells the active player what to do and lights up the slots where the die can land
+    function updateTurnHint() {
+        const player = Status.getCurrentPlayer();
+        const mustPlace = Status.currentDice !== null && !Status.isGameOver;
+
+        turnHint.hidden = Status.isGameOver;
+        turnHint.dataset.player = Status.currentPlayerIndex;
+        turnHint.textContent = mustPlace
+            ? `${player.name}: elige una columna para tu ${Status.currentDice.value}`
+            : `${player.name}: tira el dado`;
+
+        diceButtons.forEach((button) => {
+            const { player: owner, column, row } = button.dataset;
+            const isNextSlot = Number(owner) === Status.currentPlayerIndex &&
+                               Number(row) === player.columns[column].length;
+            button.classList.toggle("playable", mustPlace && isNextSlot);
+        });
     }
 
     // Displays in-game victory banner and hides column scores
@@ -269,4 +290,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial render
     updateUI();
+
+    // 8. Rules dialog. Kept last: localStorage throws if the browser blocks storage,
+    // and the game must already be working by then
+    rulesBtn.addEventListener("click", () => rulesDialog.showModal());
+
+    if (!localStorage.getItem("matatena-rules-seen")) {
+        rulesDialog.showModal();
+        localStorage.setItem("matatena-rules-seen", "1");
+    }
 });

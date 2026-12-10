@@ -13,6 +13,26 @@
     padding: 1.5vh 2vw;
     box-sizing: border-box;
 
+    /* Each player's color: card, board, roll button and turn hint all use it */
+    [data-player="0"] {
+        --player-color: var(--skin-color);
+    }
+
+    [data-player="1"] {
+        --player-color: #8f52e8;
+    }
+
+    .player-board,
+    .player-card-box {
+        transition: opacity 0.3s, filter 0.3s;
+    }
+
+    /* While someone is playing, dim whoever is waiting */
+    &:has(.active-turn) :is(.player-board, .player-card-box):not(.active-turn) {
+        opacity: 0.55;
+        filter: saturate(0.5);
+    }
+
     /* -------------------------------------------------------------
        SIDE PANELS (DESKTOP: JUGADOR 1 Left / JUGADOR 2 Right)
     ------------------------------------------------------------- */
@@ -37,7 +57,13 @@
             gap: clamp(0.4rem, 1.5vh, 0.9rem);
             box-sizing: border-box;
             backdrop-filter: blur(4px);
+            background-color: color-mix(in srgb, var(--player-color) 20%, rgba(0, 0, 0, 0.6));
+            border: 2px solid var(--player-color);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+
+            &.active-turn {
+                box-shadow: 0 0 24px var(--player-color);
+            }
 
             .player-title {
                 color: var(--white-color);
@@ -55,6 +81,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                background: rgba(0, 0, 0, 0.4);
                 box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6);
             }
 
@@ -67,38 +94,16 @@
                 font-size: clamp(11px, 1.5vh, 13px);
                 white-space: nowrap;
 
+                &::before {
+                    background: var(--player-color);
+                }
+
                 &.disabled,
                 &:disabled {
                     opacity: 0.25;
                     cursor: not-allowed;
                     pointer-events: none;
                     filter: grayscale(100%);
-                }
-            }
-        }
-
-        /* Player 1 Side Panel (Red Cult Theme) */
-        &.p1-side {
-            .player-card-box {
-                background-color: rgba(40, 10, 10, 0.45);
-                border: 2px solid var(--skin-color);
-
-                .dice-box {
-                    background: rgba(20, 5, 5, 0.4);
-                    border: 2px dashed rgba(255, 77, 77, 0.4);
-                }
-            }
-        }
-
-        /* Player 2 Side Panel (Dark / Greyish Theme) */
-        &.p2-side {
-            .player-card-box {
-                background-color: rgba(30, 30, 35, 0.55);
-                border: 2px solid #5a5a66;
-
-                .dice-box {
-                    background: rgba(15, 15, 20, 0.5);
-                    border: 2px dashed rgba(160, 160, 180, 0.4);
                 }
             }
         }
@@ -132,6 +137,17 @@
         max-height: 96vh;
         padding: 0;
         box-sizing: border-box;
+
+        .turn-hint {
+            margin: 0;
+            padding: 0.4rem 1.2rem;
+            border-radius: 500px;
+            background: var(--player-color);
+            color: var(--white-color);
+            font-size: clamp(0.9rem, 2.2vh, 1.15rem);
+            font-weight: 700;
+            text-align: center;
+        }
 
         .game-over-banner {
             display: flex;
@@ -172,16 +188,14 @@
             flex-direction: column;
             align-items: center;
             gap: 0.25rem;
-            transition: opacity 0.3s, transform 0.3s;
 
-            &.active-turn {
-                opacity: 1;
-                filter: drop-shadow(0 0 14px rgba(255, 60, 60, 0.6));
+            &.active-turn .player-area {
+                box-shadow: 0 0 24px var(--player-color);
             }
 
             .player-header {
                 display: flex;
-                justify-content: flex-end;
+                justify-content: space-between;
                 width: 100%;
                 align-items: center;
                 color: var(--white-color);
@@ -201,9 +215,11 @@
             }
 
             .player-area {
-                width: clamp(170px, min(26vw, 28vh), 330px);
-                height: clamp(170px, min(26vw, 28vh), 330px);
+                width: clamp(170px, min(26vw, 31vh), 360px);
+                height: clamp(170px, min(26vw, 31vh), 360px);
                 aspect-ratio: 1;
+                background-color: color-mix(in srgb, var(--player-color) 22%, transparent);
+                border: 3px solid var(--player-color);
                 border-radius: 10px;
                 display: grid;
                 grid-template-columns: repeat(3, 1fr);
@@ -235,35 +251,9 @@
                     &.has-dice {
                         background-color: rgba(0, 0, 0, 0.15);
                     }
-                }
-            }
 
-            /* Player 1 Board Style (Red Cult Theme) */
-            &[data-player="0"] {
-                .player-area {
-                    background-color: rgba(129, 3, 3, 0.25);
-                    border: 3px solid var(--skin-color);
-                }
-            }
-
-            /* Player 2 Board Style (Dark Greyish Theme) */
-            &[data-player="1"] {
-                &.active-turn {
-                    filter: drop-shadow(0 0 14px rgba(180, 180, 200, 0.5));
-                }
-
-                .player-area {
-                    background-color: rgba(35, 35, 42, 0.45);
-                    border: 3px solid #6b6b78;
-
-                    .dice-area {
-                        background-color: rgba(255, 255, 255, 0.03);
-                        border-color: rgba(255, 255, 255, 0.15);
-
-                        &:hover {
-                            background-color: rgba(255, 255, 255, 0.1);
-                            border-color: rgba(255, 255, 255, 0.5);
-                        }
+                    &.playable {
+                        box-shadow: 0 0 0 2px var(--white-color), 0 0 14px rgba(255, 255, 255, 0.7);
                     }
                 }
             }
@@ -285,6 +275,67 @@
                 }
             }
         }
+    }
+}
+
+/* -------------------------------------------------------------
+   RULES BUTTON & DIALOG
+------------------------------------------------------------- */
+.game-body .rules-btn {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    left: auto;
+    transform: none;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    z-index: 150;
+}
+
+.game-body .rules-dialog {
+    width: min(92vw, 480px);
+    padding: 1.25rem 1.5rem;
+    color: var(--white-color);
+    background: #280a0a;
+    border: 2px solid var(--skin-color);
+    border-radius: 12px;
+    line-height: 1.5;
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.7);
+    }
+
+    h2,
+    h3,
+    p,
+    ol,
+    ul {
+        margin: 0 0 0.5rem;
+    }
+
+    h2 {
+        outline: none; /* only focused so the dialog opens scrolled to the top */
+        text-align: center;
+    }
+
+    h3 {
+        margin-top: 1rem;
+        font-size: 1.05rem;
+    }
+
+    form {
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+    .my-button {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        padding: 0.6rem 1.4rem;
+        font-size: 14px;
     }
 }
 
@@ -378,6 +429,11 @@
             gap: 0.35rem;
             flex: none;
 
+            .turn-hint {
+                padding: 0.35rem 0.8rem;
+                font-size: clamp(0.7rem, 3.6vw, 0.9rem);
+            }
+
             .player-board {
                 gap: 0.2rem;
                 width: 100%;
@@ -385,8 +441,7 @@
                 align-items: center;
 
                 .player-header {
-                    justify-content: center;
-                    padding: 0 0.5rem;
+                    width: min(65vw, 210px);
 
                     .total-score {
                         font-size: 0.85rem;
