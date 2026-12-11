@@ -17,3 +17,5 @@ class Dice {
 }
 
 Dice.SIDES = 6;
+// Lets the test runner (Node) import Dice. In the browser `module` doesn't exist, so this line is skipped.
+if (typeof module !== "undefined") module.exports = Dice;
