@@ -7,6 +7,8 @@
 <img src="https://img.shields.io/badge/CSS3-20232a?style=for-the-badge&logo=css3" alt="CSS3" />
 <img src="https://img.shields.io/badge/JavaScript-20232a?style=for-the-badge&logo=javascript" alt="JavaScript" />
 <img src="https://img.shields.io/badge/No_frameworks-20232a?style=for-the-badge" alt="No frameworks" />
+<br/>
+<a href="https://github.com/LoliMG/matatena/actions/workflows/test.yml"><img src="https://github.com/LoliMG/matatena/actions/workflows/test.yml/badge.svg" alt="Tests" /></a>
 
 <br/><br/>
 
@@ -54,6 +56,19 @@ Each player controls a 3x3 grid board (Player 1 on top, Player 2 on the bottom).
 
 ---
 
+## 🧪 Tests
+
+The game rules are covered by unit tests written with [Vitest](https://vitest.dev/): column scoring and multipliers, total score, the "destroy" mechanic, game-over detection and dice rolls. They run automatically on every push with GitHub Actions.
+
+To run them locally (requires Node.js, only for testing; the game itself still needs no setup):
+
+```bash
+npm install
+npm test
+```
+
+---
+
 ## 🗂️ Project Structure
 
 ```
@@ -72,6 +87,7 @@ matatena/
 │       └── status.js # Turn and game-over state
 ├── components/       # Reusable styles (dice, buttons)
 ├── resources/        # Backgrounds and images
+├── tests/            # Unit tests (Vitest)
 └── docs/             # Rules, architecture and development guides
 ```
 
