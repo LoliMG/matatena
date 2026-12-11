@@ -73,3 +73,5 @@ const Rules = {
         return newColumn;
     }
 }
+// Lets the test runner (Node) import Rules. In the browser `module` doesn't exist, so this line is skipped.
+if (typeof module !== "undefined") module.exports = Rules;
